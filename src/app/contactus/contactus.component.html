@@ -1,0 +1,72 @@
+<div class="contact-container">
+  <h2>Contact Us</h2>
+
+  <form (ngSubmit)="onSubmit()" #contactForm="ngForm">
+    <div class="form-group">
+      <label for="name">Name:</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        required
+        [(ngModel)]="contact.name"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        [(ngModel)]="contact.email"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="message">Message:</label>
+      <textarea
+        id="message"
+        name="message"
+        required
+        [(ngModel)]="contact.message"
+      ></textarea>
+    </div>
+
+    <button type="submit">Send Message</button>
+  </form>
+</div>
+
+<div class="contact-container">
+  <h2>Contact Info</h2>
+  <div class="form-group">
+    <p><strong>Email:</strong> supportlostfound.com</p>
+    <p><strong>Phone:</strong> +91-9876543210</p>
+    <p><strong>Address:</strong> XYZ Street, Santacruz East, Mumbai</p>
+  </div>
+</div>
+
+<div class="faq-section">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h4>📌 How do I report a lost item?</h4>
+    <p>You can use our “Wandering” page to submit details of the lost item, or use the contact form above.</p>
+  </div>
+  <div class="faq-item">
+    <h4>📬 What happens after I submit a contact form?</h4>
+    <p>Our support team will review your message and respond to your email within 24-48 hours.</p>
+  </div>
+  <div class="faq-item">
+    <h4>🔍 How to check if someone found my item?</h4>
+    <p>Visit the “Wandering” page regularly to see updates on found items or check your profile inbox if you're logged in.</p>
+  </div>
+  <div class="faq-item">
+    <h4>📦 Can I post images of the lost item?</h4>
+    <p>Yes, while submitting a report on the Wandering page, you can upload an image to help identify the item.</p>
+  </div>
+  <div class="faq-item">
+    <h4>⏳ How long do you keep lost item reports?</h4>
+    <p>Lost item records are stored for 90 days from the date of submission for follow-ups and claims.</p>
+  </div>
+</div>

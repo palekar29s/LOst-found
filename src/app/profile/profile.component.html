@@ -1,0 +1,10 @@
+
+<div class="profile-card"*ngIf="student">
+  <h2>Student Profile</h2>
+ <!-- <p><strong>ID:</strong> {{ student.student_Id }}</p> -->
+  <p><strong>Name:</strong> {{ student.name }}</p>
+ <!-- <p><strong>Year:</strong> {{ student.currentAcademicYear }}</p> -->
+ <!-- <p><strong>Roll No:</strong> {{ student.rollNumber }}</p>-->
+  <p><strong>DOB:</strong> {{ student.dob | date }}</p>
+  <p><strong>Barcode:</strong> {{ student.barcode }}</p>
+</div>

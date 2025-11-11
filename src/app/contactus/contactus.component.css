@@ -1,0 +1,109 @@
+.contact-container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+
+.contact-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.contact-container .form-group {
+  margin-bottom: 20px;
+}
+
+.contact-container label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #444;
+}
+
+.contact-container input,
+.contact-container textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.contact-container textarea {
+  resize: vertical;
+  height: 100px;
+}
+
+.contact-container button {
+  width: 100%;
+  padding: 12px;
+  background-color: #007acc;
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact-container button:hover {
+  background-color: #005fa3;
+}
+
+
+/* faqqqq*/
+
+.faq-section {
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  padding: 30px;
+  margin-top: 40px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.faq-section h2 {
+  text-align: center;
+  font-size: 28px;
+  color: #222;
+  border-bottom: 3px solid #555;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+}
+
+.faq-item {
+  margin-bottom: 20px;
+  padding: 18px 20px;
+  background: #fff;
+  border-radius: 8px;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+  border-left: 5px solid transparent;
+}
+
+.faq-item:hover {
+  transform: translateY(-4px);
+  background-color: #f1f1f1;
+}
+
+/* Color Variants */
+.faq-item.red { border-left-color: #e74c3c; }     /* Red */
+.faq-item.green { border-left-color: #27ae60; }   /* Green */
+.faq-item.blue { border-left-color: #2980b9; }    /* Blue */
+.faq-item.purple { border-left-color: #8e44ad; }  /* Purple */
+.faq-item.orange { border-left-color: #e67e22; }  /* Orange */
+
+.faq-item h4 {
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.faq-item p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #555;
+}

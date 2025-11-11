@@ -1,0 +1,31 @@
+<div class="name-selector">
+  <label for="nameSelect">Select Name:</label>
+  <select id="nameSelect" [(ngModel)]="selectedName" (change)="onNameChange()">
+    <option *ngFor="let b of bookings" [value]="b.name">{{ b.name }}</option>
+  </select>
+</div>
+<div class="calendar">
+  <div class="header">
+    <button (click)="prevMonth()">&lt;</button>
+    <div class="title">{{ viewDate | date:'MMMM yyyy' }}</div>
+    <button (click)="nextMonth()">&gt;</button>
+  </div>
+
+  <div class="weekdays">
+    <div *ngFor="let wd of weekdays" class="weekday">{{ wd }}</div>
+  </div>
+
+  <div class="weeks">
+    <div class="week" *ngFor="let week of weeks">
+      <div class="day"
+           *ngFor="let day of week"
+           [class.empty]="!day"
+           [class.today]="isToday(day)"
+           [class.disabled]="isDisabled(day)"
+           [title]="isDisabled(day) ? 'This date not available' : ''"
+           (click)="selectDate(day)">
+        <span *ngIf="day">{{ day.getDate() }}</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="rate-container">
+  <h2>💵 USD → INR Exchange Rates</h2>
+
+  <div *ngIf="!loadingError; else errorTemplate">
+    <div *ngIf="todayRate !== null && yesterdayRate !== null && dayBeforeRate !== null; else loading">
+      <p><strong>Today:</strong> ₹{{ todayRate | number:'1.2-2' }}</p>
+      <p><strong>Yesterday:</strong> ₹{{ yesterdayRate | number:'1.2-2' }}</p>
+      <p><strong>Day Before Yesterday:</strong> ₹{{ dayBeforeRate | number:'1.2-2' }}</p>
+
+      <div class="change" [ngClass]="{'up': changeDirection==='up', 'down': changeDirection==='down', 'same': changeDirection==='same'}">
+        <p>
+          Change vs Yesterday:
+          <span *ngIf="rateDifference">{{ rateDifference | number:'1.2-4' }}</span>
+          ({{ changeDirection | uppercase }})
+        </p>
+      </div>
+    </div>
+
+    <ng-template #loading>
+      <p>Loading exchange rates...</p>
+    </ng-template>
+  </div>
+
+  <ng-template #errorTemplate>
+    <p style="color:red;">Failed to load exchange rates. Please try again later.</p>
+  </ng-template>
+</div>
+
+<h1>Currency Converter</h1>

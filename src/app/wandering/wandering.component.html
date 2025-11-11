@@ -1,0 +1,34 @@
+<div class="wandering-container">
+  <h1>Wandering Gallery</h1>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading">
+    Loading...
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="hasError" class="error">
+    Error fetching data. Please try again later.
+  </div>
+
+  <!-- Data grid -->
+  <div class="wandering-grid" *ngIf="!isLoading && !hasError && data.length > 0">
+    <div class="wandering-card" *ngFor="let item of data">
+      <img
+        [src]="getImageUrl(item.lostThingImage)"
+        alt="Wandering Image"
+        width="200"
+        height="200"
+        (click)="goToDetail(item)"
+        style="cursor: pointer; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);"
+      />
+      <p class="message">{{ item.description }}</p>
+      <small class="date">{{ item.createdAt | date:'medium' }}</small>
+    </div>
+  </div>
+
+  <!-- No data -->
+  <div *ngIf="!isLoading && !hasError && data.length === 0" class="no-data">
+    No items found.
+  </div>
+</div>

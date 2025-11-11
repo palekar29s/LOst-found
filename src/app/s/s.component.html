@@ -1,0 +1,39 @@
+<div class="s-container" *ngIf="image">
+  <h2>Image Detail</h2>
+
+  <div class="image-detail">
+    <img
+      [src]="getImageUrl(image.lostThingImage)"
+      alt="Detail Image"
+      width="400"
+      style="border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"
+    />
+    <p>{{ image.description }}</p>
+    <small>{{ image.createdAt | date:'medium' }}</small>
+  </div>
+
+  <div class="comments-section">
+    <h3>Comments</h3>
+
+    <!-- Existing comments -->
+    <div *ngFor="let c of comments" class="comment">
+      <strong>{{ c.name }}:</strong> {{ c.message }}
+      <small class="comment-date">{{ c.createdAt | date:'short' }}</small>
+    </div>
+
+    <!-- Add comment box -->
+    <div class="add-comment">
+      <textarea
+        [(ngModel)]="newComment"
+        placeholder="Add a comment..."
+        rows="3"
+      ></textarea>
+      <button (click)="addComment()">Post Comment</button>
+    </div>
+  </div>
+</div>
+
+<!-- Loading fallback -->
+<div *ngIf="!image" class="loading">
+  Loading image details...
+</div>
