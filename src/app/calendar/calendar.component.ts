@@ -1,15 +1,11 @@
-import { DatePipe, NgFor, NgIf } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
+import { DatePipe, formatDate, NgFor, NgIf } from '@angular/common';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import lt from '@angular/common/locales/lt';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 
-interface Booking {
-  bookingID: number;
-  name: string;
-  dateRanges: string;
-}
+
 
 @Component({
   selector: 'app-calendar',
@@ -18,107 +14,155 @@ interface Booking {
   styleUrl: './calendar.component.css'
 })
 export class CalendarComponent implements OnInit {
-  @Input() startDate?: Date;
-  @Output() dateSelected = new EventEmitter<Date>();
-
-  today = new Date();
-  viewDate!: Date;
-  weeks: (Date | null)[][] = [];
-  weekdays = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-
-  bookings: Booking[] = [];
-  disabledDates: Date[] = [];
+  bookings: any[] = [];
   selectedName: string = '';
+  selectedRanges: string[] = [];
+  currentMonthDates: any[] = [];
+  today: Date = new Date();
+  isEditMode: boolean = false;
+  disabledDates: Set<string> = new Set();
 
   constructor(private http: HttpClient) {}
 
   ngOnInit(): void {
-    this.viewDate = this.startDate ? new Date(this.startDate) : new Date(this.today);
-    this.viewDate.setDate(1);
-    this.buildCalendar();
     this.loadBookings();
+    this.generateCalendar();
   }
 
-  // 🔹 Fetch data from backend
-  loadBookings() {
-    this.http.get<Booking[]>('https://localhost:44372/api/Comment/all').subscribe(data => {
-      this.bookings = data;
-      // Optionally preselect first name
-      if (this.bookings.length > 0) {
-        this.selectedName = this.bookings[0].name;
-        this.onNameChange();
-      }
+  // Load all bookings
+  loadBookings(): void {
+    this.http.get<any[]>('https://localhost:44372/api/Comment/all').subscribe({
+      next: (data) =>
+        { (this.bookings = data);
+        if (this.selectedName) {
+        this.onNameSelect();
+      }  
+      },
+      error: (err) => console.error('Error loading bookings', err)
     });
   }
 
-  // 🔹 Update disabled dates when name changes
-  onNameChange() {
+  // Generate monthly calendar
+  generateCalendar(): void {
+    const start = new Date(this.today.getFullYear(), this.today.getMonth(), 1);
+    const end = new Date(this.today.getFullYear(), this.today.getMonth() + 1, 0);
+    const dates = [];
+
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      const dateStr = formatDate(d, 'yyyy-MM-dd', 'en');
+      const isPast = d < new Date(this.today.toDateString());
+      const isDisabled = this.disabledDates.has(dateStr);
+      dates.push({
+        date: new Date(d),
+        dateStr,
+        disabled: isPast || isDisabled,
+        selected: false
+      });
+    }
+
+    this.currentMonthDates = dates;
+  }
+
+  // When name is selected
+  onNameSelect(): void {
+    this.selectedRanges = [];
+    this.disabledDates.clear();
+
     const selectedBooking = this.bookings.find(b => b.name === this.selectedName);
-    this.disabledDates = [];
-
-    if (selectedBooking) {
+    if (selectedBooking && selectedBooking.dateRanges) {
       const ranges = selectedBooking.dateRanges.split('|');
-      for (let range of ranges) {
+      for (const range of ranges) {
         const [start, end] = range.split('~');
-        const startDate = new Date(start);
-        const endDate = new Date(end);
-
-        for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
-          this.disabledDates.push(new Date(d));
-        }
+        this.disableRange(start, end);
       }
     }
 
-    this.buildCalendar();
+    this.generateCalendar();
+    this.isEditMode = false;
   }
 
-  private buildCalendar() {
-    const year = this.viewDate.getFullYear();
-    const month = this.viewDate.getMonth();
-    const firstDayIndex = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
+  disableRange(start: string, end: string): void {
+    const startDate = new Date(start);
+    const endDate = new Date(end);
 
-    const cells: (Date | null)[] = [];
-
-    for (let i = 0; i < firstDayIndex; i++) cells.push(null);
-    for (let d = 1; d <= daysInMonth; d++) cells.push(new Date(year, month, d));
-    while (cells.length % 7 !== 0) cells.push(null);
-
-    this.weeks = [];
-    for (let i = 0; i < cells.length; i += 7) {
-      this.weeks.push(cells.slice(i, i + 7));
+    for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+      const dateStr = formatDate(d, 'yyyy-MM-dd', 'en');
+      this.disabledDates.add(dateStr);
     }
   }
 
-  prevMonth() {
-    this.viewDate = new Date(this.viewDate.getFullYear(), this.viewDate.getMonth() - 1, 1);
-    this.buildCalendar();
+  toggleEditMode(): void {
+    this.isEditMode = !this.isEditMode;
+    if (!this.isEditMode) {
+      this.selectedRanges = [];
+      this.generateCalendar();
+    }
   }
 
-  nextMonth() {
-    this.viewDate = new Date(this.viewDate.getFullYear(), this.viewDate.getMonth() + 1, 1);
-    this.buildCalendar();
+  toggleDateSelection(dateObj: any): void {
+    if (!this.isEditMode || dateObj.disabled) return;
+    dateObj.selected = !dateObj.selected;
+    const selectedDates = this.currentMonthDates
+      .filter(d => d.selected)
+      .map(d => d.dateStr)
+      .sort();
+    this.selectedRanges = this.createRanges(selectedDates);
   }
 
-  selectDate(d: Date | null) {
-    if (!d || this.isDisabled(d)) return; // Prevent selecting disabled dates
-    this.dateSelected.emit(d);
+  createRanges(dates: string[]): string[] {
+    if (dates.length === 0) return [];
+    const result: string[] = [];
+    let start = dates[0];
+    let end = start;
+
+    for (let i = 1; i < dates.length; i++) {
+      const prev = new Date(end);
+      const curr = new Date(dates[i]);
+      const diff = (curr.getTime() - prev.getTime()) / (1000 * 60 * 60 * 24);
+      if (diff === 1) {
+        end = dates[i];
+      } else {
+        result.push(`${start}~${end}`);
+        start = dates[i];
+        end = dates[i];
+      }
+    }
+
+    result.push(`${start}~${end}`);
+    return result;
   }
 
-  isToday(d: Date | null) {
-    if (!d) return false;
-    const t = this.today;
-    return d.getFullYear() === t.getFullYear() &&
-           d.getMonth() === t.getMonth() &&
-           d.getDate() === t.getDate();
-  }
+  // ✅ Final fixed PUT request (Option 2 applied)
+  updateUnavailableDates(): void {
+    if (this.selectedRanges.length === 0) {
+      alert('Please select at least one date.');
+      return;
+    }
 
-  isDisabled(d: Date | null) {
-    if (!d) return false;
-    return this.disabledDates.some(dis =>
-      dis.getFullYear() === d.getFullYear() &&
-      dis.getMonth() === d.getMonth() &&
-      dis.getDate() === d.getDate()
-    );
+    const url = `https://localhost:44372/api/Comment/update-dates/${encodeURIComponent(this.selectedName)}`;
+
+    // Create plain text body (NO JSON)
+    //const body = this.selectedRanges.join('|');
+    const body = JSON.stringify(this.selectedRanges.join('|'));
+
+    // Send as plain text
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    });
+
+    this.http.put(url, body, { headers, responseType: 'json' }).subscribe({
+      next: (res) => {
+        console.log('✅ Update successful:', res);
+        alert('Unavailable dates updated successfully!');
+        this.loadBookings();
+        //this.onNameSelect();
+        
+      },
+      error: (err) => {
+        console.error('❌ Error updating unavailable dates:', err);
+        alert('Failed to update unavailable dates.');
+      }
+    });
   }
 }

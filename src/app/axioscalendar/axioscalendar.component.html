@@ -1,0 +1,45 @@
+<div class="calendar-container">
+
+  <!-- Month Header -->
+  <div class="header">
+    <button class="nav-btn" (click)="prevMonth()">‹</button>
+
+    <div class="month-title">
+      {{ today | date:'MMMM' }} {{ year }}
+    </div>
+
+    <button class="nav-btn" (click)="nextMonth()">›</button>
+  </div>
+
+  <!-- Weekday row -->
+  <div class="weekdays">
+    @for (day of weekDays; track $index) {
+      <div class="weekday">{{ day }}</div>
+    }
+  </div>
+
+  <!-- Calendar Days -->
+  <div class="days-grid">
+
+    <!-- Blank days before month starts -->
+    @for (b of blankDays; track $index) {
+      <div class="blank"></div>
+    }
+
+    <!-- Days of month -->
+    @for (d of monthDays; track d) {
+      <div 
+        class="day"
+        [class.today]="isToday(d)"
+      >
+        {{ d }}
+
+        <!-- dot marker -->
+        @if (hasDot(d)) {
+          <div class="dot"></div>
+        }
+      </div>
+    }
+
+  </div>
+</div>

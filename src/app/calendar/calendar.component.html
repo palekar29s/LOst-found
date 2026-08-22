@@ -1,31 +1,37 @@
-<div class="name-selector">
-  <label for="nameSelect">Select Name:</label>
-  <select id="nameSelect" [(ngModel)]="selectedName" (change)="onNameChange()">
-    <option *ngFor="let b of bookings" [value]="b.name">{{ b.name }}</option>
-  </select>
-</div>
-<div class="calendar">
-  <div class="header">
-    <button (click)="prevMonth()">&lt;</button>
-    <div class="title">{{ viewDate | date:'MMMM yyyy' }}</div>
-    <button (click)="nextMonth()">&gt;</button>
+<div class="calendar-container">
+  <h2>Employee Unavailable Dates</h2>
+
+  <div class="dropdown-section">
+    <label>Select Name:</label>
+    <select [(ngModel)]="selectedName" (change)="onNameSelect()">
+      <option value="">-- Select --</option>
+      <option *ngFor="let booking of bookings" [value]="booking.name">
+        {{ booking.name }}
+      </option>
+    </select>
+
+    <button *ngIf="selectedName" (click)="toggleEditMode()">
+      {{ isEditMode ? 'Cancel Edit' : 'Edit Dates' }}
+    </button>
+
+    <button *ngIf="isEditMode && selectedRanges.length > 0" (click)="updateUnavailableDates()">
+      Save Changes
+    </button>
   </div>
 
-  <div class="weekdays">
-    <div *ngFor="let wd of weekdays" class="weekday">{{ wd }}</div>
-  </div>
-
-  <div class="weeks">
-    <div class="week" *ngFor="let week of weeks">
-      <div class="day"
-           *ngFor="let day of week"
-           [class.empty]="!day"
-           [class.today]="isToday(day)"
-           [class.disabled]="isDisabled(day)"
-           [title]="isDisabled(day) ? 'This date not available' : ''"
-           (click)="selectDate(day)">
-        <span *ngIf="day">{{ day.getDate() }}</span>
-      </div>
+  <div *ngIf="selectedName" class="calendar-grid">
+    <div
+      *ngFor="let day of currentMonthDates"
+      class="day-box"
+      [class.disabled]="day.disabled"
+      [class.selected]="day.selected"
+      (click)="toggleDateSelection(day)">
+      {{ day.date | date:'d' }}
     </div>
+  </div>
+
+  <div *ngIf="isEditMode && selectedRanges.length > 0" class="ranges-display">
+    <h4>Selected Ranges:</h4>
+    <p *ngFor="let r of selectedRanges">{{ r }}</p>
   </div>
 </div>

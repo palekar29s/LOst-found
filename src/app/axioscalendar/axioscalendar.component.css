@@ -1,0 +1,84 @@
+.calendar-container {
+  width: 320px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px 0;
+  user-select: none;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #20323c;
+  color: white;
+  padding: 15px;
+  border-radius: 12px 12px 0 0;
+}
+
+.month-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Weekdays */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #ff6f61;
+  color: white;
+  padding: 10px 0;
+}
+
+.weekday {
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Days */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 10px;
+}
+
+.day {
+  height: 45px;
+  text-align: center;
+  padding-top: 8px;
+  position: relative;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Today circle */
+.today {
+  background: #e1f3ff;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+.blank {
+  height: 45px;
+}
+
+/* Dot */
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #ff5c57;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+}

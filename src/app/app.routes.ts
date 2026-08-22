@@ -9,6 +9,7 @@ import { SComponent } from './s/s.component';
 import { RegisterComponent } from './register/register.component';
 import { CComponent } from './c/c.component';
 import { CalendarComponent } from './calendar/calendar.component';
+import { AxioscalendarComponent } from './axioscalendar/axioscalendar.component';
 
 
 export const routes: Routes = [
@@ -30,11 +31,7 @@ export const routes: Routes = [
   { path: 'c',component: CComponent},
   { path: 'calendar', component: CalendarComponent},
 
-
-
-
-         
-      
+  {path:'axiosca',component: AxioscalendarComponent},
 
 
 ];
